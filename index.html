@@ -222,11 +222,8 @@ coin.onpointerup = coin.onpointercancel = e => {
   if(ok) insert(); else coin.style.translate = '';
 };
 coin.onclick = e => { if(e.detail === 0) insert(); }; // keyboard
-let beat = 0;
-const tune = [262,0,330,392,523,392,330,0,294,0,349,440,587,440,349,0];
 async function insert(){
   if(inserting) return; inserting = true;
-  if(!beat) setInterval(() => { const f = tune[beat++%16]; if(f && (state === 'play' || state === 'busy')) tone(f,.14,'square',.022); }, 170);
   if(!ac){ ac = new (window.AudioContext||window.webkitAudioContext)(); const o = ac.createOscillator(); motor = ac.createGain(); motor.gain.value = 0; o.type = 'sawtooth'; o.frequency.value = 70; o.connect(motor).connect(ac.destination); o.start(); }
   ac.resume();
 
