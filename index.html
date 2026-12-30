@@ -77,14 +77,14 @@ canvas{display:block}
    hadiah: tipe "foto" (file satu folder dengan index.html) atau "kupon"
    enter di dalam kalimat ditulis \n */
 const DATA = {
-  "penerima": "Maha",
-  "pengirim": "@Gaanggers",
+  "penerima": "Tantra Prama",
+  "pengirim": "Lia",
   "hadiah": [
     { "tipe": "foto", "file": "foto1.jpg", "catatan": "proof that you're cute even when you're not trying" },
     { "tipe": "kupon", "teks": "1x coffee, my treat" },
     { "tipe": "foto", "file": "foto2.jpg", "catatan": "one of my favorite days, honestly" }
   ],
-  "surat": "Happy birthday!\n\nYou won everything in this machine, which is only fair, because knowing you feels like winning something.\n\nI hope this year is kind to you. I hope you laugh until it hurts, sleep properly, and get the thing you keep pretending you don't want.\n\nStay weird. I like you that way.",
+  "surat": "Happy Birthday Traa!\n\nYou won everything in this machine, which is only fair, because knowing you feels like winning something.\n\nI hope you always win in your life and achieve all your dreams yaaa sayangg, dan kedepannya semoga hal-hal baik selalu menyertai kamuu.\n\nstay weird yaa sayang, i like you that way hehe, BUT NOT TOO MUCH :<",
   "teks": {
     "judul": "Happy Birthday", "koin": "Drag the coin into the slot.", "main": "Drag the stick, then hit DROP.",
     "meleset": "So close! Try again.", "licin": "Nooo, it slipped!", "simpan": "Save the cake for last.",
@@ -442,6 +442,26 @@ function physics(dt){
   for(let i=bits.length-1;i>=0;i--){ const b = bits[i]; b.position.y -= b.userData.v*dt*1.6; b.rotation.x += dt*5; b.rotation.y += dt*3; if(b.position.y < -1.5){ scene.remove(b); b.material.dispose(); bits.splice(i,1); } }
   R.render(scene,cam);
   claw.position.x = baseX; if(hung) hung.g.position.x -= dx;
+})();
+</script>
+<!-- BACKSOUND: taruh lagu.mp3 satu folder dengan index.html -->
+<audio id="bgm" src="lagu.mp3" loop preload="auto"></audio>
+<script>
+(() => {
+  const bgm = document.getElementById('bgm'), paper = document.getElementById('paper');
+  bgm.volume = .4;
+  let tiup = false; // lagu berhenti dulu selama mic dipakai, biar lilin tidak mati sendiri
+  const play = () => { if(!tiup && !document.hidden && bgm.paused) bgm.play().catch(() => {}); };
+  addEventListener('click', e => {
+    if(e.target.closest('#mic')){ tiup = true; bgm.pause(); } else play();
+  }, true);
+  addEventListener('pointerup', e => { if(!e.target.closest('#mic')) play(); }, true);
+  addEventListener('keydown', play, true);
+  new MutationObserver(() => {
+    const mic = paper.querySelector('#mic');
+    if(tiup && (!mic || mic.hidden)){ tiup = false; play(); }
+  }).observe(paper, {childList:true, subtree:true, attributes:true});
+  document.addEventListener('visibilitychange', () => { if(document.hidden) bgm.pause(); else play(); });
 })();
 </script>
 </body>
